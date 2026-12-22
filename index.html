@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO RACING</title>
+<style>
+body {
+  margin: 0;
+  background: #080b16;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+h1 { color: #00eaff; }
+canvas {
+  width: 100%;
+  max-width: 700px;
+  height: 400px;
+  background: #202b3b;
+  border: 2px solid #00eaff;
+}
+button {
+  padding: 15px 25px;
+  margin: 8px;
+  background: #00cfff;
+  border: 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>🏎️ PRO RACING</h1>
+<p>3D Racing Experience</p>
+<canvas id="game" width="700" height="400"></canvas>
+<br>
+<button onclick="move(-1)">⬅ LEFT</button>
+<button onclick="move(1)">RIGHT ➡</button>
+<button onclick="speed=8">NITRO 🚀</button>
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+let x=350, speed=4, road=0;
+function move(d){x+=d*35;x=Math.max(240,Math.min(460,x));}
+function draw(){
+ctx.clearRect(0,0,700,400);
+ctx.fillStyle="#263d32";
+ctx.fillRect(0,0,700,400);
+ctx.fillStyle="#30343c";
+ctx.beginPath();
+ctx.moveTo(210,0);ctx.lineTo(490,0);
+ctx.lineTo(650,400);ctx.lineTo(50,400);
+ctx.fill();
+ctx.strokeStyle="white";ctx.setLineDash([30,25]);
+ctx.lineWidth=5;ctx.beginPath();
