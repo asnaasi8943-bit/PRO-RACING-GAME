@@ -1,56 +1,72 @@
-
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRO RACING</title>
+<title>PRO RACING 3D</title>
 <style>
-body {
-  margin: 0;
-  background: #080b16;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-}
-h1 { color: #00eaff; }
-canvas {
-  width: 100%;
-  max-width: 700px;
-  height: 400px;
-  background: #202b3b;
-  border: 2px solid #00eaff;
-}
-button {
-  padding: 15px 25px;
-  margin: 8px;
-  background: #00cfff;
-  border: 0;
-  border-radius: 10px;
-  font-weight: bold;
-}
+body{margin:0;background:#080d1b;color:white;font-family:Arial;text-align:center}
+h1{color:#00cfff}
+canvas{display:block;width:100%;height:75vh}
+button{padding:15px 25px;margin:5px;background:#008cff;color:white;border:0;border-radius:10px;font-weight:bold}
 </style>
 </head>
 <body>
 <h1>🏎️ PRO RACING</h1>
-<p>3D Racing Experience</p>
-<canvas id="game" width="700" height="400"></canvas>
-<br>
-<button onclick="move(-1)">⬅ LEFT</button>
-<button onclick="move(1)">RIGHT ➡</button>
-<button onclick="speed=8">NITRO 🚀</button>
+<p>BLUE SUPERCAR 3D RACING</p>
+<canvas id="game"></canvas>
+<div>
+<button onclick="steer(-1)">⬅ LEFT</button>
+<button onclick="nitro()">🚀 NITRO</button>
+<button onclick="steer(1)">RIGHT ➡</button>
+</div>
 <script>
-const c=document.getElementById("game");
-const ctx=c.getContext("2d");
-let x=350, speed=4, road=0;
-function move(d){x+=d*35;x=Math.max(240,Math.min(460,x));}
-function draw(){
-ctx.clearRect(0,0,700,400);
-ctx.fillStyle="#263d32";
-ctx.fillRect(0,0,700,400);
-ctx.fillStyle="#30343c";
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+let x=0,speed=4,road=0;
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight*.75;
+}
+resize();onresize=resize;
+function steer(d){x=Math.max(-1,Math.min(1,x+d*.2));}
+function nitro(){speed=9;setTimeout(()=>speed=4,2000);}
+function car(px,py,w,h){
+ctx.fillStyle="#007bff";
 ctx.beginPath();
-ctx.moveTo(210,0);ctx.lineTo(490,0);
-ctx.lineTo(650,400);ctx.lineTo(50,400);
+ctx.moveTo(px-w*.4,py+h);
+ctx.lineTo(px-w*.5,py+h*.3);
+ctx.lineTo(px-w*.3,py);
+ctx.lineTo(px+w*.3,py);
+ctx.lineTo(px+w*.5,py+h*.3);
+ctx.lineTo(px+w*.4,py+h);
 ctx.fill();
-ctx.strokeStyle="white";ctx.setLineDash([30,25]);
-ctx.lineWidth=5;ctx.beginPath();
+ctx.fillStyle="#bdeaff";
+ctx.fillRect(px-w*.22,py+h*.15,w*.44,h*.25);
+ctx.fillStyle="#080808";
+ctx.fillRect(px-w*.48,py+h*.35,w*.13,h*.25);
+ctx.fillRect(px+w*.35,py+h*.35,w*.13,h*.25);
+}
+function draw(){
+let w=canvas.width,h=canvas.height;
+ctx.fillStyle="#183b32";ctx.fillRect(0,0,w,h);
+ctx.fillStyle="#343943";
+ctx.beginPath();
+ctx.moveTo(w*.32,0);ctx.lineTo(w*.68,0);
+ctx.lineTo(w*.95,h);ctx.lineTo(w*.05,h);ctx.fill();
+ctx.strokeStyle="white";ctx.lineWidth=5;
+ctx.setLineDash([35,30]);
+ctx.beginPath();
+ctx.moveTo(w*.5,0);ctx.lineTo(w*.5,h);
+ctx.stroke();ctx.setLineDash([]);
+road+=speed;
+car(w*.5+x*w*.15,h*.68,w*.12,h*.22);
+ctx.fillStyle="white";ctx.font="22px Arial";
+ctx.fillText("SPEED "+speed*35+" KM/H",15,35);
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
+
+HTML
